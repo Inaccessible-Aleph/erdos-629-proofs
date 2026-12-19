@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos629Proofs.HMTRecursion.Challenge",
+  "solution_module": "Erdos629Proofs.HMTRecursion.Solution",
+  "theorem_names": [
+    "Erdos629.erdos_629.variants.hmt_recursion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

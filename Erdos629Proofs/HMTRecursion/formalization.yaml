@@ -1,0 +1,132 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 629: Hanson–MacGillivray–Toft recursion"
+  description: >-
+    Proves the recursive upper bound n(k) ≤ k · n(k - 2) + 2^k for all k ≥ 2
+    (Hanson, MacGillivray, and Toft, 1996), where n(k) is the minimum number of
+    vertices of a bipartite (2-colourable) simple graph whose list chromatic
+    number χ_L(G) is strictly greater than k. Under the verbatim upstream
+    definition of `SimpleGraph.IsKChoosable`, `SimpleGraph.listChromaticNumber`,
+    and `Erdos629.n`, the boundary case k = 0 satisfies the degenerate convention
+    n(0) = 1 (witnessed by K₁ with empty list, whereas the 0-vertex graph is
+    0-choosable), so the k = 2 instance yields n(2) ≤ 2 · n(0) + 2² = 6. The
+    proof unifies even and odd k ≥ 2 via k copies of a minimal non-(k - 2)-choosable
+    bipartite graph sharing shifted internal lists, paired with two ZMod 2
+    half-cubes of transversal k-lists of total cardinality 2^k.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 629"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/629"
+    type: "web discussion"
+    location: "Problem 629"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 629 on the minimum order n(k) of a bipartite graph
+      with list chromatic number strictly greater than k.
+  - title: "Choosability of bipartite graphs"
+    authors:
+      - "Denis Hanson"
+      - "Gary MacGillivray"
+      - "Bjarne Toft"
+    id: "https://dblp.org/rec/journals/arscom/HansonMT96"
+    type: "paper"
+    location: "Ars Combin. 44 (1996), 183–192"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the recursive upper bound n(k) ≤ k · n(k - 2) + 2^k for
+      bipartite list-colouring obstructions.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/629.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/629.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos629.n` and `Erdos629.erdos_629.variants.hmt_recursion`
+      verbatim from this file at commit e1528c85, together with
+      `SimpleGraph.IsKChoosable` and `SimpleGraph.listChromaticNumber` verbatim
+      from `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/List.lean`.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C15"
+    - "05C35"
+
+status:
+  scope: >-
+    Proves `Erdos629.erdos_629.variants.hmt_recursion` for all `k ≥ 2`,
+    including full finite-graph choosability-to-`listChromaticNumber`
+    equivalence, two-step strong induction establishing nonemptiness of the
+    defining `sInf` set for all `r : ℕ`, and a unified `ZMod 2` half-cube
+    transversal construction covering both even and odd `k` as well as the
+    `k = 2` (`n(0) = 1`) boundary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos629.erdos_629.variants.hmt_recursion"
+      file: "Erdos629Proofs/HMTRecursion/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos629Proofs/HMTRecursion/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Architecture, unified ZMod 2 construction design, Mathlib v4.36.0 API
+        verification, Lean 4 proof authoring, and red-team audit conducted with
+        Antigravity under strict Lean 4 compiler verification, directed and
+        reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Hanson,
+    MacGillivray, and Toft (1996).
+
+fidelity:
+  divergences: >-
+    None on the theorem statement or definitions: `SimpleGraph.IsKChoosable`,
+    `SimpleGraph.listChromaticNumber`, `Erdos629.n`, and
+    `Erdos629.erdos_629.variants.hmt_recursion` are copied verbatim from
+    `google-deepmind/formal-conjectures` at commit e1528c85 so that
+    `Challenge.lean` depends only on canonical Mathlib.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true
+    -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false`)
+    and `#print axioms`. No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos629"
+  statements:
+    - source: >-
+        Hanson, MacGillivray, and Toft (1996): n(k) ≤ k · n(k - 2) + 2^k for
+        all k ≥ 2.
+      lean: "Erdos629.erdos_629.variants.hmt_recursion"
+      module: "Erdos629Proofs.HMTRecursion.Solution"
+      status: "proved"

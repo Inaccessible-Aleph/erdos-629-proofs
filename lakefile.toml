@@ -1,0 +1,18 @@
+name = "erdos_629_proofs"
+version = "0.1.0"
+defaultTargets = ["Erdos629Proofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Erdos629Proofs"
+srcDir = "."
+globs = ["Erdos629Proofs.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
